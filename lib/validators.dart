@@ -2,9 +2,6 @@
 // or null when the value is valid (null is the Form's signal for "OK").
 // Check in order: empty → type → range. Start every function with
 //   final text = value?.trim() ?? '';
-//
-// The bodies below are placeholders (they accept everything) so that the
-// project and the tests compile. Replace them as the lab slides say.
 
 // AC1: empty → 'Required' · longer than 50 → 'Max 50 characters'
 String? validateName(String? value) {
@@ -26,14 +23,23 @@ String? validateStudentId(String? value) {
   return null;
 }
 
-// TODO(Step 2) · AC4: empty → 'Required' · does not match
-// RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$') → 'Invalid email'
+final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+// AC4: empty → 'Required' · not text@text.text → 'Invalid email'
 String? validateEmail(String? value) {
-  return null; // placeholder
+  final text = value?.trim() ?? '';
+  if (text.isEmpty) return 'Required';
+  if (!_email.hasMatch(text)) return 'Invalid email';
+  return null;
 }
 
-// TODO(Step 2) · AC5: empty → 'Required' · int.tryParse(text) is null →
-// 'Numbers only' · outside 1–8 → 'Must be 1–8'
+// AC5: empty → 'Required' · not a whole number → 'Numbers only'
+// outside 1–8 → 'Must be 1–8'
 String? validateYear(String? value) {
-  return null; // placeholder
+  final text = value?.trim() ?? '';
+  if (text.isEmpty) return 'Required';
+  final year = int.tryParse(text);
+  if (year == null) return 'Numbers only';
+  if (year < 1 || year > 8) return 'Must be 1–8';
+  return null;
 }
