@@ -13,6 +13,24 @@ class DetailScreen extends StatefulWidget {
 }
 
 class _DetailScreenState extends State<DetailScreen> {
+  // Fires when the whole app goes to the background (e.g. the Home button).
+  final _app = AppLifecycleListener(
+    onPause: () => debugPrint('App: paused'),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    debugPrint('Detail: initState'); // once, when Detail is pushed
+  }
+
+  @override
+  void dispose() {
+    _app.dispose();
+    debugPrint('Detail: dispose'); // once, when Detail is popped
+    super.dispose();
+  }
+
   void _done() => Navigator.pop(context, true);
 
   @override
